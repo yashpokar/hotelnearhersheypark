@@ -128,3 +128,92 @@ export const AmenityIcon = ({ name, className }: { name: string; className?: str
   const Cmp = AMENITY_MAP[name];
   return Cmp ? <Cmp className={className} /> : null;
 };
+
+/* ---------------- Room-feature line icons ---------------- */
+const Bed = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18v2M21 18v2M3 14h18" />
+    <path d="M7 10V8.5A1.5 1.5 0 0 1 8.5 7h7A1.5 1.5 0 0 1 17 8.5V10" />
+  </svg>
+);
+const Sofa = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <rect x="3" y="10" width="18" height="7" rx="1.6" />
+    <path d="M5 10V8.5A1.5 1.5 0 0 1 6.5 7h11A1.5 1.5 0 0 1 19 8.5V10M5 17v2M19 17v2M12 10v7" />
+  </svg>
+);
+const Tv = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <rect x="3" y="4.5" width="18" height="12" rx="1.6" />
+    <path d="M8.5 20h7M12 16.5V20" />
+  </svg>
+);
+const Fridge = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <rect x="6" y="3" width="12" height="18" rx="2" />
+    <path d="M6 10h12M9.5 6v1.6M9.5 12.5v3" />
+  </svg>
+);
+const Safe = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <rect x="4" y="4" width="16" height="16" rx="2" />
+    <circle cx="11" cy="12" r="3" />
+    <path d="M11 12l1.7-1.7M16.5 7v10" />
+  </svg>
+);
+const Bath = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" />
+    <path d="M6 12V6.6A1.6 1.6 0 0 1 7.6 5a1.6 1.6 0 0 1 1.5 1.1M6.5 19l-1 2M17.5 19l1 2" />
+  </svg>
+);
+const Coffee = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <path d="M5 8h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" />
+    <path d="M16 9h2.2a2.3 2.3 0 0 1 0 4.6H16M4 21h13M8 8V6M11 8V6" />
+  </svg>
+);
+const Desk = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <rect x="3" y="7.5" width="18" height="11.5" rx="2" />
+    <path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12h18" />
+  </svg>
+);
+const Heart = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <path d="M12 20s-7-4.3-9.2-8.5C1.3 8.7 2.9 5.5 6 5.5c2 0 3.2 1.3 4 2.6.8-1.3 2-2.6 4-2.6 3.1 0 4.7 3.2 3.2 6C19 15.7 12 20 12 20Z" />
+  </svg>
+);
+const Sparkle = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z" />
+  </svg>
+);
+
+const Accessible = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...stroke} aria-hidden>
+    <circle cx="12" cy="4" r="1.7" />
+    <path d="M10 7l.4 4.6h4.3M10 7v3.6a1.8 1.8 0 0 0 1.8 1.8h2.9l1.9 5.6M8.6 12.3A4.6 4.6 0 1 0 13.2 18" />
+  </svg>
+);
+
+function pickFeature(label: string): (p: P) => React.JSX.Element {
+  const s = label.toLowerCase();
+  if (/accessib|wheelchair|mobility|grab/.test(s)) return Accessible;
+  if (/jacuzzi|tub|bath|shower|roll-?in/.test(s)) return Bath;
+  if (/sofa|pull-?out|seating|couch/.test(s)) return Sofa;
+  if (/wifi|internet/.test(s)) return Wifi;
+  if (/\btv\b|television|flat-?screen|lcd/.test(s)) return Tv;
+  if (/fridge|refrigerat|microwave/.test(s)) return Fridge;
+  if (/safe/.test(s)) return Safe;
+  if (/coffee/.test(s)) return Coffee;
+  if (/desk|work/.test(s)) return Desk;
+  if (/romance|package|honeymoon/.test(s)) return Heart;
+  if (/bed|queen|king/.test(s)) return Bed;
+  return Sparkle;
+}
+
+export const FeatureIcon = ({ label, className }: { label: string; className?: string }) => {
+  const Cmp = pickFeature(label);
+  return <Cmp className={className} />;
+};

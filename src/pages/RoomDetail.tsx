@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router';
 import { getRoom, ROOMS } from '../data';
 import { BOOK_URL, PHONE, PHONE_TEL } from '../constants';
+import { FeatureIcon } from '../icons';
 import NotFound from './NotFound';
 
 export default function RoomDetail() {
@@ -29,8 +30,6 @@ export default function RoomDetail() {
             <span>{room.bed}</span>
             <span className="sep" />
             <span>Sleeps {room.occupancy.replace(' Guests', '')}</span>
-            <span className="sep" />
-            <span>{room.size}</span>
           </div>
         </div>
       </section>
@@ -48,8 +47,10 @@ export default function RoomDetail() {
           <div className="rd-feats">
             {room.features.map((f) => (
               <div className="rd-feat" key={f}>
-                <span className="dot" />
-                {f}
+                <span className="rd-feat-ic">
+                  <FeatureIcon label={f} />
+                </span>
+                <span className="rd-feat-label">{f}</span>
               </div>
             ))}
           </div>
@@ -74,9 +75,6 @@ export default function RoomDetail() {
             </li>
             <li>
               <span>Occupancy</span> <b>{room.occupancy}</b>
-            </li>
-            <li>
-              <span>Size</span> <b>{room.size}</b>
             </li>
             <li>
               <span>Breakfast</span> <b>Included</b>

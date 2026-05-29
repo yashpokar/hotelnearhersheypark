@@ -35,7 +35,6 @@ export default function RoomsPage() {
                   <b>{r.bed}</b>
                 </span>
                 <span>{r.occupancy}</span>
-                <span>{r.size}</span>
               </div>
               <div className="room-tile-foot">
                 <span className="rate-note">Best rate when you book direct</span>
