@@ -1,0 +1,15 @@
+{
+  "short_name": "Comfort Inn Hershey",
+  "name": "Comfort Inn & Suites Hershey-Harrisburg",
+  "icons": [
+    {
+      "src": "images/img1.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0d0d0d",
+  "background_color": "#0d0d0d"
+}
