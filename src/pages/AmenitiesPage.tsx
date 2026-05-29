@@ -4,10 +4,21 @@ import Cta from '../components/Cta';
 import { AMENITIES } from '../data';
 import { AmenityIcon } from '../icons';
 import { LOBBY_IMG } from '../constants';
+import Seo from '../seo/Seo';
+import { breadcrumbLd } from '../seo/siteMeta';
 
 export default function AmenitiesPage() {
   return (
     <div className="page">
+      <Seo
+        title="Hotel Amenities — Free Breakfast & Indoor Pool | Comfort Inn & Suites Hershey-Harrisburg"
+        description="Free hot breakfast, an indoor heated pool, fitness center, free high-speed WiFi, pet-friendly rooms, and free parking — standard for every guest, minutes from Hersheypark."
+        path="/amenities"
+        jsonLd={breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Amenities', path: '/amenities' },
+        ])}
+      />
       <PageHero
         eyebrow="What's Included"
         title={

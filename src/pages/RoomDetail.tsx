@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router';
 import { getRoom, ROOMS } from '../data';
 import { BOOK_URL, PHONE, PHONE_TEL } from '../constants';
 import { FeatureIcon } from '../icons';
+import Seo from '../seo/Seo';
+import { SITE, abs, breadcrumbLd } from '../seo/siteMeta';
 import NotFound from './NotFound';
 
 export default function RoomDetail() {
@@ -14,6 +16,35 @@ export default function RoomDetail() {
 
   return (
     <div className="page">
+      <Seo
+        title={`${room.name} | Comfort Inn & Suites Hershey-Harrisburg`}
+        description={room.blurb}
+        path={`/rooms/${room.slug}`}
+        image={room.hero}
+        type="product"
+        jsonLd={[
+          breadcrumbLd([
+            { name: 'Home', path: '/' },
+            { name: 'Rooms', path: '/rooms' },
+            { name: room.name, path: `/rooms/${room.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'HotelRoom',
+            name: room.name,
+            description: room.description.join(' '),
+            image: abs(room.hero),
+            bed: room.bed,
+            occupancy: { '@type': 'QuantitativeValue', maxValue: parseInt(room.occupancy, 10) || 2 },
+            amenityFeature: room.features.map((f) => ({
+              '@type': 'LocationFeatureSpecification',
+              name: f,
+              value: true,
+            })),
+            isPartOf: { '@type': 'Hotel', name: SITE.name, url: SITE.baseUrl },
+          },
+        ]}
+      />
       <section className="rd-hero">
         <div className="rd-hero-bg" style={{ backgroundImage: `url(${room.hero})` }} />
         <div className="rd-hero-inner">

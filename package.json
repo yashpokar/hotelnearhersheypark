@@ -6,6 +6,7 @@
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-helmet-async": "^2.0.5",
     "react-router": "^7.16.0",
     "react-scripts": "5.0.1"
   },
@@ -17,7 +18,11 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "sitemap": "node scripts/gen-sitemap.js",
+    "prebuild": "node scripts/gen-sitemap.js",
     "build": "react-scripts build",
+    "postbuild": "node scripts/prerender.js",
+    "prerender": "node scripts/prerender.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

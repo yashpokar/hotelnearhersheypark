@@ -4,10 +4,27 @@ import PageHero from '../components/PageHero';
 import Cta from '../components/Cta';
 import { ROOMS } from '../data';
 import { LOBBY_IMG } from '../constants';
+import Seo from '../seo/Seo';
+import { breadcrumbLd, itemListLd } from '../seo/siteMeta';
 
 export default function RoomsPage() {
   return (
     <div className="page">
+      <Seo
+        title="Rooms & Suites Near Hersheypark | Comfort Inn & Suites Hershey-Harrisburg"
+        description="Newly renovated rooms and suites near Hersheypark — including a King Room with Jacuzzi and a mobility-accessible room. Free hot breakfast, WiFi, and parking included."
+        path="/rooms"
+        jsonLd={[
+          breadcrumbLd([
+            { name: 'Home', path: '/' },
+            { name: 'Rooms & Suites', path: '/rooms' },
+          ]),
+          itemListLd(
+            'Rooms & Suites',
+            ROOMS.map((r) => ({ name: r.name, path: `/rooms/${r.slug}` }))
+          ),
+        ]}
+      />
       <PageHero
         eyebrow="Accommodations"
         title={

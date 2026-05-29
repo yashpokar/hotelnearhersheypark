@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero';
 import Cta from '../components/Cta';
 import { ATTRACTIONS } from '../data';
 import { BOOK_URL, LOBBY_IMG } from '../constants';
+import Seo from '../seo/Seo';
+import { breadcrumbLd } from '../seo/siteMeta';
 
 const MAP_SRC =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3041.8!2d-76.805!3d40.352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c8b5f55d99d3e5%3A0x6b7fd2c8ca248b29!2s7500%20Allentown%20Blvd%2C%20Harrisburg%2C%20PA%2017112!5e0!3m2!1sen!2sus!4v1';
@@ -11,6 +13,15 @@ const MAP_SRC =
 export default function LocationPage() {
   return (
     <div className="page">
+      <Seo
+        title="Location & Directions — Minutes from Hersheypark | Comfort Inn & Suites Hershey-Harrisburg"
+        description="7500 Allentown Blvd, Harrisburg, PA 17112 — just off I-81 Exit 77, about 10 minutes from Hersheypark. Get directions and book your stay direct."
+        path="/location"
+        jsonLd={breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Location', path: '/location' },
+        ])}
+      />
       <PageHero
         eyebrow="Getting Here"
         title={

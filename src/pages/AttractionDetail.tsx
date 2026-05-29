@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useParams } from 'react-router';
 import { getAttraction, ATTRACTIONS } from '../data';
 import { BOOK_URL } from '../constants';
+import Seo from '../seo/Seo';
+import { breadcrumbLd } from '../seo/siteMeta';
 import NotFound from './NotFound';
 
 export default function AttractionDetail() {
@@ -13,6 +15,31 @@ export default function AttractionDetail() {
 
   return (
     <div className="page">
+      <Seo
+        title={`${a.name} — ${a.distance} from Comfort Inn & Suites Hershey-Harrisburg`}
+        description={a.blurb}
+        path={`/attractions/${a.slug}`}
+        jsonLd={[
+          breadcrumbLd([
+            { name: 'Home', path: '/' },
+            { name: 'Attractions', path: '/attractions' },
+            { name: a.name, path: `/attractions/${a.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'TouristAttraction',
+            name: a.name,
+            description: a.description.join(' '),
+            url: a.website,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: a.area,
+              addressRegion: 'PA',
+              addressCountry: 'US',
+            },
+          },
+        ]}
+      />
       <section className="attr-hero">
         <span className="attr-hero-ghost" aria-hidden>
           {a.area}

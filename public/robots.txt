@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.comfortinnharrisburgnorth.com/sitemap.xml
+Sitemap: https://www.hotelnearhersheypark.com/sitemap.xml

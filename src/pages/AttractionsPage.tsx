@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero';
 import Cta from '../components/Cta';
 import { ATTRACTIONS } from '../data';
 import { LOBBY_IMG } from '../constants';
+import Seo from '../seo/Seo';
+import { breadcrumbLd, itemListLd } from '../seo/siteMeta';
 
 const FILTERS = ['All', 'Hershey', 'Harrisburg'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -14,6 +16,21 @@ export default function AttractionsPage() {
 
   return (
     <div className="page">
+      <Seo
+        title="Things to Do Near Hersheypark | Comfort Inn & Suites Hershey-Harrisburg"
+        description="Hersheypark, Hershey's Chocolate World, Giant Center, ZooAmerica, the PA State Capitol and more — the best attractions in Hershey & Harrisburg, all minutes from the hotel."
+        path="/attractions"
+        jsonLd={[
+          breadcrumbLd([
+            { name: 'Home', path: '/' },
+            { name: 'Attractions', path: '/attractions' },
+          ]),
+          itemListLd(
+            'Attractions Near Hersheypark',
+            ATTRACTIONS.map((a) => ({ name: a.name, path: `/attractions/${a.slug}` }))
+          ),
+        ]}
+      />
       <PageHero
         eyebrow="Explore the Area"
         title={

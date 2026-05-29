@@ -4,10 +4,21 @@ import PageHero from '../components/PageHero';
 import Cta from '../components/Cta';
 import { DRIVE_TIMES, SEASONS, DINING, DAY_TRIPS, FAMILY_TIPS } from '../data';
 import { LOBBY_IMG } from '../constants';
+import Seo from '../seo/Seo';
+import { breadcrumbLd } from '../seo/siteMeta';
 
 export default function AreaGuide() {
   return (
     <div className="page">
+      <Seo
+        title="Hershey-Harrisburg Area Guide | Comfort Inn & Suites Hershey-Harrisburg"
+        description="How to get here, when to visit Hersheypark, where to eat, and the best day trips — a complete visitor guide to the Hershey-Harrisburg area from your hotel near Hersheypark."
+        path="/area-guide"
+        jsonLd={breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Area Guide', path: '/area-guide' },
+        ])}
+      />
       <PageHero
         eyebrow="Plan Your Trip"
         title={
