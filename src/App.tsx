@@ -1,38 +1,34 @@
 import React from 'react';
-import { useSiteEffects } from './useSiteEffects';
-import Nav from './components/Nav';
-import Hero from './components/Hero';
-import Marquee from './components/Marquee';
-import About from './components/About';
-import Gallery from './components/Gallery';
-import Amenities from './components/Amenities';
-import Rooms from './components/Rooms';
-import Location from './components/Location';
-import SeoBlock from './components/SeoBlock';
-import Faq from './components/Faq';
-import Cta from './components/Cta';
-import Footer from './components/Footer';
+import { BrowserRouter, Routes, Route } from 'react-router';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import RoomsPage from './pages/RoomsPage';
+import RoomDetail from './pages/RoomDetail';
+import AmenitiesPage from './pages/AmenitiesPage';
+import GalleryPage from './pages/GalleryPage';
+import AttractionsPage from './pages/AttractionsPage';
+import AttractionDetail from './pages/AttractionDetail';
+import LocationPage from './pages/LocationPage';
+import AreaGuide from './pages/AreaGuide';
+import NotFound from './pages/NotFound';
 
 export default function App() {
-  useSiteEffects();
-
   return (
-    <>
-      <div className="cursor" id="cursor" />
-      <div className="cursor-ring" id="cursorRing" />
-
-      <Nav />
-      <Hero />
-      <Marquee />
-      <About />
-      <Gallery />
-      <Amenities />
-      <Rooms />
-      <Location />
-      <SeoBlock />
-      <Faq />
-      <Cta />
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="rooms" element={<RoomsPage />} />
+          <Route path="rooms/:slug" element={<RoomDetail />} />
+          <Route path="amenities" element={<AmenitiesPage />} />
+          <Route path="gallery" element={<GalleryPage />} />
+          <Route path="attractions" element={<AttractionsPage />} />
+          <Route path="attractions/:slug" element={<AttractionDetail />} />
+          <Route path="area-guide" element={<AreaGuide />} />
+          <Route path="location" element={<LocationPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
